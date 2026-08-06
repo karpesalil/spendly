@@ -1,1 +1,2 @@
-﻿# spendly
+﻿# Expense Tracker
+Track your spending.
