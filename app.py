@@ -89,14 +89,50 @@ def logout():
     return redirect(url_for("landing"))
 
 
+@app.route("/profile")
+def profile():
+    if not session.get("user_id"):
+        return redirect(url_for("login"))
+
+    profile_user = {
+        "initials": "DU",
+        "name": "Demo User",
+        "email": "demo@spendly.com",
+        "member_since": "August 2026",
+    }
+    stats = {
+        "total_spent": 280.78,
+        "transaction_count": 8,
+        "top_category": "Food",
+    }
+    transactions = [
+        {"date": "2026-08-08", "description": "Lunch", "category": "Food", "amount": 22.30},
+        {"date": "2026-08-07", "description": "Misc", "category": "Other", "amount": 10.00},
+        {"date": "2026-08-06", "description": "New shoes", "category": "Shopping", "amount": 60.00},
+        {"date": "2026-08-05", "description": "Movie ticket", "category": "Entertainment", "amount": 15.99},
+        {"date": "2026-08-04", "description": "Pharmacy", "category": "Health", "amount": 25.00},
+    ]
+    categories = [
+        {"name": "Food", "total": 67.80, "percent": 24},
+        {"name": "Bills", "total": 89.99, "percent": 32},
+        {"name": "Transport", "total": 12.00, "percent": 4},
+        {"name": "Health", "total": 25.00, "percent": 9},
+        {"name": "Entertainment", "total": 15.99, "percent": 6},
+        {"name": "Shopping", "total": 60.00, "percent": 21},
+        {"name": "Other", "total": 10.00, "percent": 4},
+    ]
+    return render_template(
+        "profile.html",
+        profile_user=profile_user,
+        stats=stats,
+        transactions=transactions,
+        categories=categories,
+    )
+
+
 # ------------------------------------------------------------------ #
 # Placeholder routes — students will implement these                  #
 # ------------------------------------------------------------------ #
-
-@app.route("/profile")
-def profile():
-    return "Profile page — coming in Step 4"
-
 
 @app.route("/expenses/add")
 def add_expense():
